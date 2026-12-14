@@ -61,6 +61,9 @@ public sealed class TelegramBotHandler
 
     public void StopBot()
     {
+        cts?.Cancel();
+        cts?.Dispose();
+        cts = null;
         LogIfLoggerExist($"Бот остановлен -{DateTime.Now.ToLongTimeString()}");
     }
 

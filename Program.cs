@@ -15,6 +15,9 @@ internal sealed class Program
     {
         InitServices();
         var bot = Di.Get<TelegramBotHandler>();
+        
+        bot.StartBot();
+        Console.ReadKey();
     }
 
     private static void InitServices()
