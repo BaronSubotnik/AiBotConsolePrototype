@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="../../с#/Kern/Khonshu.csproj" />
   <Project Path="AiBotConsolePrototype.csproj" />
+  <Project Path="BotGeneralLib/BotGeneralLib.csproj" />
 </Solution>
