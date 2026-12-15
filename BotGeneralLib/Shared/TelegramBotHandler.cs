@@ -8,7 +8,7 @@ namespace BotGeneralLib.Shared;
 
 public sealed class TelegramBotHandler
 {
-    private readonly IBotHandler messageMaster;
+    private readonly IMessageHandler messageMaster;
     private CancellationTokenSource? cts = new();
     
     private readonly TelegramBotClient botClient;
@@ -17,15 +17,11 @@ public sealed class TelegramBotHandler
     private readonly IBotLogger? logger;
     
     [ActivatorUtilitiesConstructor]
-    public TelegramBotHandler(IBotHandler handler,TelegramBotClientOptions botClientOptions, ReceiverOptions options, IBotLogger? logger = null)
+    public TelegramBotHandler(IMessageHandler handler,TelegramBotClient botClient, ReceiverOptions options, IBotLogger? logger = null)
     {
         messageMaster = handler;
         receiverOptions = options;
-        botClient = new TelegramBotClient(botClientOptions)
-        {
-            Timeout = TimeSpan.FromMinutes(10)
-        };
-        
+        this.botClient =  botClient;
         this.logger = logger;
     }
     
@@ -33,7 +29,7 @@ public sealed class TelegramBotHandler
     public TelegramBotHandler(BotConfiguration botConfiguration)
         : this(
         handler: botConfiguration.MessageMaster, 
-        botClientOptions:botConfiguration.BotClientOptions, 
+        botClient:botConfiguration.BotClient, 
         options:botConfiguration.ReceiverOptions, 
         logger: botConfiguration.Logger)
     {
@@ -56,7 +52,7 @@ public sealed class TelegramBotHandler
              cts!.Token
             );
         
-        LogIfLoggerExist($"Бот запущен успешно -{DateTime.Now.ToLongTimeString()}");
+        LogIfLoggerExist($"Бот запущен успешно - {DateTime.Now.ToLongTimeString()}");
     }
 
     public void StopBot()

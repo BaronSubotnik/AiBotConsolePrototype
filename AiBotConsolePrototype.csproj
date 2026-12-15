@@ -6,6 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <Features>runtime-async=on</Features>
+        <DefaultItemExcludes>$(DefaultItemExcludes);BotGeneralLib\**</DefaultItemExcludes>
     </PropertyGroup>
 
     <ItemGroup>
