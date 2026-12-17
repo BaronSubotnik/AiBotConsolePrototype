@@ -1,0 +1,25 @@
+﻿using System.Diagnostics.CodeAnalysis;
+using Telegram.Bot.Types;
+namespace BotGeneralLib.SharedDtos;
+
+public readonly record struct RequestForAi //32
+{
+    public required String RequestText { get; init; } = String.Empty; //8
+    public User? User { get; init; } = null; //8
+    public required Int64 ChatId { get; init; } = -1; //8
+
+    public readonly List<ReadOnlyMemory<Byte>> DataBytesList = new(); //8
+    
+    public RequestForAi(){}
+    
+    
+    [SetsRequiredMembers]
+    public RequestForAi(String requestText, Int64 chatId, List<ReadOnlyMemory<Byte>>? dataBytesList = null,User? user = null)
+    {
+        RequestText = requestText;
+        User = user;
+        ChatId = chatId;
+        DataBytesList = dataBytesList ?? [];
+    }
+
+}

@@ -2,28 +2,34 @@
 using BotGeneralLib.SharedDtos;
 using Telegram.Bot;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 namespace BotGeneralLib.Shared;
 
 public sealed class BotMessageHandler : IMessageHandler
 {
-    private IBotLogger? logger = null;
-    private ITelegramMessageSender sender;
+    private readonly IBotLogger? logger = null;
+    private readonly ITelegramMessageSender sender;
+    private readonly IAiProvider provider;
 
-    public BotMessageHandler(IBotLogger? logger, ITelegramMessageSender sender)
+    public BotMessageHandler(IBotLogger? logger, ITelegramMessageSender sender, IAiProvider provider)
     {
         this.logger = logger;
         this.sender = sender;
+        this.provider = provider;
     }
 
-
-
+    
     public async Task MessageHandlerAsync(ITelegramBotClient bot, Update update, CancellationToken ct)
     {
+        String responseFromAi = await provider.RequestForAi(new RequestForAi(update.BusinessMessage!.Text!, update.BusinessMessage!.Chat.Id, user:update.BusinessMessage.From), ct);
+        
         await sender.SendTextMessageAsync(new TelegramTextMessage()
         {
-            MessageText = "Venom",
+            MessageText = responseFromAi,
             InChatId = update.BusinessMessage!.Chat.Id,
-            BussinessId = update.BusinessMessage.BusinessConnectionId!
+            BussinessId = update.BusinessMessage.BusinessConnectionId!,
+            ParseMode = ParseMode.Html,
+            ReplyToMessageId = update.BusinessMessage.Id,
         }, ct);
     }
     public async Task ErrorHandlerAsync(ITelegramBotClient bot, Exception ex, CancellationToken ct)

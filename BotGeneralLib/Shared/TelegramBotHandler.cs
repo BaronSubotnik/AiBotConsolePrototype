@@ -11,13 +11,13 @@ public sealed class TelegramBotHandler
     private readonly IMessageHandler messageMaster;
     private CancellationTokenSource? cts = new();
     
-    private readonly TelegramBotClient botClient;
+    private readonly ITelegramBotClient botClient;
     private readonly ReceiverOptions receiverOptions;
     
     private readonly IBotLogger? logger;
     
     [ActivatorUtilitiesConstructor]
-    public TelegramBotHandler(IMessageHandler handler,TelegramBotClient botClient, ReceiverOptions options, IBotLogger? logger = null)
+    public TelegramBotHandler(IMessageHandler handler,ITelegramBotClient botClient, ReceiverOptions options, IBotLogger? logger = null)
     {
         messageMaster = handler;
         receiverOptions = options;

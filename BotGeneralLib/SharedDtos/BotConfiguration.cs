@@ -4,13 +4,13 @@ using Telegram.Bot;
 using Telegram.Bot.Polling;
 namespace BotGeneralLib.SharedDtos;
 
-public sealed record  BotConfiguration
+public readonly record struct BotConfiguration //32
 {
-    public required TelegramBotClient BotClient { get; init; }
-    public required ReceiverOptions ReceiverOptions {get; init; }
-    public required IMessageHandler MessageMaster {get; init; }
+    public required TelegramBotClient BotClient { get; init; } //8
+    public required ReceiverOptions ReceiverOptions {get; init; }//8
+    public required IMessageHandler MessageMaster {get; init; }//8
 
-    public IBotLogger? Logger { get; init; } = null;
+    public IBotLogger? Logger { get; init; } = null;//8
 
     public BotConfiguration()
     {
