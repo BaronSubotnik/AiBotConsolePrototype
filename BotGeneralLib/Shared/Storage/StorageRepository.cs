@@ -26,6 +26,19 @@ public sealed class StorageRepository : IChatMessageHistoryRepo
         
         return ValueTask.CompletedTask;
     }
-    
-    
+    public ValueTask CrateUserIfNotExistAsync(CreatingUserDto newUser, CancellationToken ct = default)
+    {
+        if(storage.ContainsKey(newUser.ChatId))
+            return ValueTask.CompletedTask;
+
+        var added = storage.TryAddNewValue(newUser.ChatId, []);
+        return ValueTask.CompletedTask;
+    }
+    public ValueTask ChangeMutePersonAsync(Int64 chatId, CancellationToken ct = default)
+    {
+        storage.ChangeMuteFlag(chatId);
+        return ValueTask.CompletedTask;
+    }
+
+
 }

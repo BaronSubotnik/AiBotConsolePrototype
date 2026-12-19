@@ -1,6 +1,6 @@
 ﻿namespace BotGeneralLib.Shared.Enums;
 
-public enum Role
+public enum MessageRole
 {
     Person,
     Agent

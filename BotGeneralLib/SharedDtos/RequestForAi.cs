@@ -8,7 +8,9 @@ public readonly record struct RequestForAi //32
     public User? User { get; init; } = null; //8
     public required Int64 ChatId { get; init; } = -1; //8
 
-    public readonly List<ReadOnlyMemory<Byte>> DataBytesList = new(); //8
+    public readonly List<ReadOnlyMemory<Byte>> DataBytesList { get; init; } = [];//8
+
+ 
     
     public RequestForAi(){}
     
@@ -20,6 +22,7 @@ public readonly record struct RequestForAi //32
         User = user;
         ChatId = chatId;
         DataBytesList = dataBytesList ?? [];
+
     }
 
 }

@@ -5,3 +5,6 @@ riderModule.iml
 /_ReSharper.Caches/
 .idea
 config.json
+test.db
+test.db-shm
+test.db-wal

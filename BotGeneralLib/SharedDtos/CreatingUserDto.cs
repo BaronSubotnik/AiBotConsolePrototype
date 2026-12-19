@@ -1,0 +1,16 @@
+﻿using Telegram.Bot.Types;
+namespace BotGeneralLib.SharedDtos;
+
+public readonly record struct CreatingUserDto // 16
+{
+    public required Int64 ChatId { get; init; } = -1; //8
+    public required User? User { get; init; } = null; //8
+
+    public CreatingUserDto() {}
+
+    public CreatingUserDto(Int64 chatId, User? user = null)
+    {
+        ChatId = chatId;
+        User = user;
+    }
+}

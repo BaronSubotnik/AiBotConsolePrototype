@@ -73,6 +73,15 @@ public sealed class SessionStorageInMemory
         Messages = []
     });
 
+    public void ChangeMuteFlag(Int64 chatId)
+    {
+        var changeValue = storage.GetValueOrDefault(chatId);
+        if(changeValue is null)
+            return;
+        
+        changeValue.IsMuted = !changeValue.IsMuted;
+    }
+
   
     
     

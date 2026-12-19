@@ -11,7 +11,8 @@ public sealed class BotMessageHandler : IMessageHandler
     private readonly ITelegramMessageSender sender;
     private readonly IAiProvider provider;
 
-    public BotMessageHandler(IBotLogger? logger, ITelegramMessageSender sender, IAiProvider provider)
+
+    public BotMessageHandler( ITelegramMessageSender sender, IAiProvider provider, IBotLogger? logger = null)
     {
         this.logger = logger;
         this.sender = sender;
@@ -21,6 +22,8 @@ public sealed class BotMessageHandler : IMessageHandler
     
     public async Task MessageHandlerAsync(ITelegramBotClient bot, Update update, CancellationToken ct)
     {
+        
+        
         String responseFromAi = await provider.RequestForAi(new RequestForAi(update.BusinessMessage!.Text!, update.BusinessMessage!.Chat.Id, user:update.BusinessMessage.From), ct);
         
         await sender.SendTextMessageAsync(new TelegramTextMessage()
@@ -28,7 +31,7 @@ public sealed class BotMessageHandler : IMessageHandler
             MessageText = responseFromAi,
             InChatId = update.BusinessMessage!.Chat.Id,
             BussinessId = update.BusinessMessage.BusinessConnectionId!,
-            ParseMode = ParseMode.Html,
+            ParseMode = ParseMode.MarkdownV2,
             ReplyToMessageId = update.BusinessMessage.Id,
         }, ct);
     }

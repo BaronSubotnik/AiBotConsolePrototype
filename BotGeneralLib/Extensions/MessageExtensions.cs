@@ -29,10 +29,10 @@ public static class MessageExtensions
 
     private static ChatMessage GetChatMessage(in MessageInTelegramChat message)
     {
-        var role = message.Role switch
+        var role = message.MessageRole switch
         {
-            Role.Person => ChatRole.User,
-            Role.Agent => ChatRole.Assistant,
+            MessageRole.Person => ChatRole.User,
+            MessageRole.Agent => ChatRole.Assistant,
             _ => ChatRole.User
         };
 
