@@ -83,11 +83,11 @@ internal sealed class Program
                 return new()
                 {
                     AgentName = Constants.BotName,
-                    AiModel = "@cf/openai/gpt-oss-120b",
+                    AiModel = "@cf/qwen/qwen3.8-27b",
                     ApiKey = config.GetSection(Constants.CloudFlareApiKeySectionKey)!,
                     ApiServerUrl = new Uri(CommonKhonshuConst.Endponit.GetCloudFareEndpoint(config.GetSection(Constants.CloudFlareAccountIdSectionKey)!)),
-                    MaxOutputToken = Int32.MaxValue,
-                    ReasoningEffort = ReasoningEffort.High,
+                    //MaxOutputToken = Int32.MaxValue,
+                    ReasoningEffort = ReasoningEffort.Medium,
                     Temperature = 0.3f,
                     SystemInstruction = Constants.BotInstruction,
                     RetryPolicy = 0
@@ -106,6 +106,8 @@ internal sealed class Program
             s.AddSingleton<IAiProvider, AiProvider>();
             
             s.AddSingleton<ITelegramMessageSender, TelegramMessageSender>();
+
+            s.AddSingleton<AiMessageBatcher>();
             
             s.AddSingleton<IMessageHandler, BotMessageHandler>();
 

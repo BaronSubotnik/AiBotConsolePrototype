@@ -56,7 +56,7 @@ public sealed class AiProvider : IAiProvider
         await repository.AddMessageInChatAsync(request.ChatId, new()
         {
             MessageText =  responseFromAi,
-            MessageRole = MessageRole.Person
+            MessageRole = MessageRole.Agent
         }, ct);
         
         logger?.Log($" ++  Ответ от ИИ - {responseFromAi}");

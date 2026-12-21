@@ -4,12 +4,17 @@ namespace BotGeneralLib.Shared;
 
 public sealed class MessageValidator
 {
-    private readonly IBotLogger logger;
-    private readonly ObamaAgentII aiAgent;
+    private readonly IBotLogger? logger;
+    private readonly ITelegramMessageSender sender;
 
-    public MessageValidator(IBotLogger logger, ObamaAgentII aiAgent)
+    public MessageValidator(ITelegramMessageSender sender, IBotLogger? logger = null)
     {
         this.logger = logger;
-        this.aiAgent = aiAgent;
+        this.sender = sender;
+    }
+
+    public async Task<Boolean> ValidateTextMessageAsync(ITelegramTextMessage textMessage)
+    {
+        return true;
     }
 }

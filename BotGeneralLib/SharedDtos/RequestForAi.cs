@@ -25,4 +25,14 @@ public readonly record struct RequestForAi //32
 
     }
 
+    public void AddDataItem(params ReadOnlyMemory<Byte>[] dataList)
+    {
+        DataBytesList.AddRange(dataList);
+    }
+
+    public void AddDataItem(List<ReadOnlyMemory<Byte>> dataList)
+    {
+        DataBytesList.AddRange(dataList);
+    }
+
 }
