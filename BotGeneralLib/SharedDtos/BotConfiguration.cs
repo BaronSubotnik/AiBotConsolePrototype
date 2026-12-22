@@ -1,9 +1,11 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using BotGeneralLib.Interfaces;
 using Telegram.Bot;
 using Telegram.Bot.Polling;
 namespace BotGeneralLib.SharedDtos;
 
+[StructLayout(LayoutKind.Auto)]
 public readonly record struct BotConfiguration //32
 {
     public required TelegramBotClient BotClient { get; init; } //8

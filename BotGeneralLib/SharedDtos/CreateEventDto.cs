@@ -1,8 +1,10 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using BotGeneralLib.Interfaces;
 namespace BotGeneralLib.SharedDtos;
 
-public readonly record struct CreateEventDto : IEventCreater
+[StructLayout(LayoutKind.Auto)]
+public readonly record struct CreateEventDto : IEventCreater //24
 {
     public required String EventName { get; init; } //8
     public required String Description { get; init; }//8

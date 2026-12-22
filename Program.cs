@@ -3,6 +3,7 @@ using BotGeneralLib.Interfaces;
 using BotGeneralLib.Shared.Storage;
 using BotGeneralLib.Shared.Storage.Ef;
 using BotGeneralLib.Shared.Storage.Ef.Repositoryes;
+using BotGeneralLib.Shared.ValidateRules;
 using BotGeneralLib.SharedDtos;
 using Khonshu.Common;
 using Khonshu.Constants;
@@ -100,7 +101,6 @@ internal sealed class Program
                 return new ObamaAgentII(options);
             });
             
-
             
             
             s.AddSingleton<IAiProvider, AiProvider>();
@@ -108,6 +108,10 @@ internal sealed class Program
             s.AddSingleton<ITelegramMessageSender, TelegramMessageSender>();
 
             s.AddSingleton<AiMessageBatcher>();
+
+            s.AddSingleton<IMessageRule, WordRule>();
+            
+            s.AddSingleton<MessageValidator>();
             
             s.AddSingleton<IMessageHandler, BotMessageHandler>();
 

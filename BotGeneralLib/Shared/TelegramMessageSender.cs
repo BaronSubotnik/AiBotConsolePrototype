@@ -108,6 +108,32 @@ public sealed class TelegramMessageSender : ITelegramMessageSender
             cancellationToken: cancellationToken
         );
     }
+
+    public async Task SendMessageUniversalAsync(UnionTelegramMessage? message, CancellationToken cancellationToken = default)
+    {
+        if (message is null)
+            return;
+            
+        
+        switch (message)
+        {
+            case TelegramTextMessage textMessage:
+                await SendTextMessageAsync(textMessage, cancellationToken);
+                break;
+            
+            case TelegramImageMessage imageMessage:
+                await SendImageMessageAsync(imageMessage, cancellationToken);
+                break;
+            
+            case TelegramVoiceMessage voiceMessage:
+                await SendVoiceMessageAsync(voiceMessage, cancellationToken);
+                break;
+            
+            
+            default:
+                return;
+        }
+    }
     
     
     

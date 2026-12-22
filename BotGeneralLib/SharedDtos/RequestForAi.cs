@@ -1,7 +1,9 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using Telegram.Bot.Types;
 namespace BotGeneralLib.SharedDtos;
 
+[StructLayout(LayoutKind.Auto)]
 public readonly record struct RequestForAi //32
 {
     public required String RequestText { get; init; } = String.Empty; //8
