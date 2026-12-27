@@ -7,6 +7,7 @@ namespace AiBotConsolePrototype.Models;
 public sealed class FileEventCreator : IEventProvider
 {
     private const String EventPath = "events.txt";
+    private const String JsonEventPath = "events.json";
     private readonly SemaphoreSlim semaphoreSlim = new(1, 1);
     
     public async ValueTask<String> CreateEventAsync<TInit>(TInit initial, CancellationToken cancellationToken = default) where TInit : IEventCreater, IJsonSerializeContext<TInit>
@@ -14,11 +15,11 @@ public sealed class FileEventCreator : IEventProvider
         await semaphoreSlim.WaitAsync(cancellationToken);
         try
         {
-            await using var stream = new FileStream(EventPath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite, bufferSize:4096, useAsync: true);
+            await using var stream = new FileStream(JsonEventPath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite, bufferSize:4096, useAsync: true);
             await JsonSerializer.SerializeAsync(stream, initial, TInit.JsonTypeInfo, cancellationToken: cancellationToken);
             stream.WriteByte((Byte)'\n');
 
-            await File.AppendAllTextAsync(EventPath, $"[+] {initial.GetName()} \n-{initial.GetDescription()}\n - Date:{initial.GetOccurenceOn():F}", cancellationToken);
+            await File.AppendAllTextAsync(EventPath, $"[+] {initial.GetName()} \n-{initial.GetDescription()}\n - Date:{initial.GetOccurenceOn():F}\n", cancellationToken);
             return $"Событие {initial.GetName()} на {initial.GetOccurenceOn().ToLongDateString()} успешно созданно!";
         }
         finally
@@ -32,9 +33,9 @@ public sealed class FileEventCreator : IEventProvider
         await semaphoreSlim.WaitAsync(cancellationToken: ct);
         try
         {
-            if (!File.Exists(EventPath))
+            if (!File.Exists(JsonEventPath))
                 return "Событий еще нет";
-            return await File.ReadAllTextAsync(EventPath, ct);
+            return await File.ReadAllTextAsync(JsonEventPath, ct);
         }
         finally
         {

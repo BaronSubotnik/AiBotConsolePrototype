@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
 using Telegram.Bot.Types;
 namespace BotGeneralLib.SharedDtos;
 
@@ -10,6 +11,7 @@ public readonly record struct CreatingUserDto // 16
 
     public CreatingUserDto() {}
 
+    [SetsRequiredMembers]
     public CreatingUserDto(Int64 chatId, User? user = null)
     {
         ChatId = chatId;

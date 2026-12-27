@@ -1,6 +1,5 @@
 ﻿using System.Collections.Concurrent;
 using BotGeneralLib.SharedDtos;
-using Telegram.Bot.Types;
 namespace BotGeneralLib.Shared.Storage;
 
 public sealed class SessionStorageInMemory
@@ -31,7 +30,7 @@ public sealed class SessionStorageInMemory
 
     public Boolean TryAddMessageInChat(Int64 chatId, MessageInTelegramChat message)
     {
-        if(!TryGetValue(chatId, out var session))
+        if(!TryGetValue(chatId, out _ ))
             return false;
         
         storage[chatId].Messages.Add(message);
@@ -45,7 +44,7 @@ public sealed class SessionStorageInMemory
     
     public Boolean TryAddMessageInChat(Int64 chatId, List<MessageInTelegramChat> messages)
     {
-        if(!TryGetValue(chatId, out var session))
+        if(!TryGetValue(chatId, out _ ))
             return false;
         
         storage[chatId].Messages.AddRange(messages);

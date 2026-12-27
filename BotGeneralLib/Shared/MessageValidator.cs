@@ -2,14 +2,12 @@
 using BotGeneralLib.Interfaces;
 using BotGeneralLib.Shared.Enums;
 using BotGeneralLib.SharedDtos;
-using Google.Protobuf;
-using Khonshu.ObamaGemini;
 namespace BotGeneralLib.Shared;
 
 public sealed class MessageValidator
 {
-    private readonly IReadOnlyList<IMessageRule>? rules = null;
-    private readonly IBotLogger? logger = null;
+    private readonly IReadOnlyList<IMessageRule>? rules;
+    private readonly IBotLogger? logger;
 
     public MessageValidator(IEnumerable<IMessageRule> rules, IBotLogger? logger = null)
     {

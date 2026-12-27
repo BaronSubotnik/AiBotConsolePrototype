@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using BotGeneralLib.SharedDtos;
-namespace BotGeneralLib.Shared;
+namespace BotGeneralLib.Others;
 
 [JsonSerializable(typeof(EventInitial))]
 public partial class EventJsonContext : JsonSerializerContext {}

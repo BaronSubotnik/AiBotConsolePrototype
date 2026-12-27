@@ -47,7 +47,7 @@ public sealed class AiProvider : IAiProvider
 
         if (request.User is {} user)
         {
-            prompt = $"Имя:{user.FirstName}|LastName:{user.LastName}|Id:{user.Id}|Сообщение:{request.RequestText}";
+            prompt = $"Имя:{user.FirstName}|LastName:{user.LastName}|FirstName:{user.FirstName}|ChatId:{request.ChatId}|Сообщение:{request.RequestText}";
             logger?.Log($" + Сообщение: {prompt}");
         }
         

@@ -2,7 +2,6 @@
 using System.Text;
 using BotGeneralLib.Interfaces;
 using BotGeneralLib.SharedDtos;
-using Khonshu.ObamaGemini.AiDto;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 namespace BotGeneralLib.Shared;
@@ -19,7 +18,7 @@ public sealed class MessageBatch
     
     private  List<RequestForAi> TargetMessages { get; init; } = [];
 
-    public Boolean IsRun { get; private set; } = false;
+    public Boolean IsRun { get; private set; }
     private readonly SemaphoreSlim semaphoreSlim = new(1,1);
 
     public MessageBatch(ITelegramMessageSender sender, IAiProvider provider,String bussinessId,Int64 targetChatId, IBotLogger? logger = null, List<RequestForAi>? targetMessages = null)
@@ -76,7 +75,7 @@ public sealed class MessageBatch
         {
             MessageText = aiResponse,
             BussinessId = bussinessId,
-            ParseMode = ParseMode.None,
+            ParseMode = ParseMode.Html,
             InChatId = targetChatId
         }, cancellationToken: ct);
         

@@ -23,12 +23,13 @@ public static class MessageExtensions
 
             foreach (ref readonly MessageInTelegramChat messageItem in spanArray)
             {
-                resultList.Add(GetChatMessage(messageItem));
+                resultList.Add(GetChatMessage(in messageItem));
             }
             
             return resultList;
         }
 
+        [Obsolete("Пока не реализован должным образом")]
         public List<MessageInTelegramChat> CutExcessAboveTokenLimit(Int32 maxTokenLimit)
         {
             Int32 maxCharsLimit = maxTokenLimit * 2;

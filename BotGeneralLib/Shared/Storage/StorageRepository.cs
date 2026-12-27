@@ -31,7 +31,7 @@ public sealed class StorageRepository : IChatMessageHistoryRepo
         if(storage.ContainsKey(newUser.ChatId))
             return ValueTask.CompletedTask;
 
-        var added = storage.TryAddNewValue(newUser.ChatId, []);
+        storage.TryAddNewValue(newUser.ChatId, []);
         return ValueTask.CompletedTask;
     }
     public ValueTask ChangeMutePersonAsync(Int64 chatId, CancellationToken ct = default)

@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json.Serialization.Metadata;
 using BotGeneralLib.Interfaces;
 using BotGeneralLib.Shared;
+using EventJsonContext=BotGeneralLib.Others.EventJsonContext;
 namespace BotGeneralLib.SharedDtos;
 
 [StructLayout(LayoutKind.Auto)]

@@ -1,5 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using BotGeneralLib.Interfaces;
+﻿using BotGeneralLib.Interfaces;
 using BotGeneralLib.Shared.Storage.Ef.Tables;
 using BotGeneralLib.SharedDtos;
 using Microsoft.EntityFrameworkCore;
@@ -29,10 +28,10 @@ public sealed class TelegramMessageRepo : IChatMessageHistoryRepo
         
         logger?.Log($"Достал {messages.Count} сообщений из чата: {chatId} \n");
         
-        foreach (ref readonly var i in CollectionsMarshal.AsSpan(messages))
-        {
-            logger?.Log($"Сообщение {i.MessageText} от {i.MessageRole.ToString()}");
-        }
+        // foreach (ref readonly var i in CollectionsMarshal.AsSpan(messages))
+        // {
+        //     logger?.Log($"Сообщение {i.MessageText} от {i.MessageRole.ToString()}");
+        // }
         
         return messages;
     }

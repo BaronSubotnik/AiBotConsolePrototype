@@ -4,7 +4,7 @@ namespace BotGeneralLib.SharedDtos;
 public sealed class TelegramChatSession
 {
     public required List<MessageInTelegramChat> Messages { get; set; } = [];
-    public required Boolean IsMuted {get; set;} = false;
+    public required Boolean IsMuted {get; set;}
     
     public TelegramChatSession() {}
 

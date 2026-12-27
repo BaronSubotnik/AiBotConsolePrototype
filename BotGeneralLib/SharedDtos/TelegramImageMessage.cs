@@ -4,7 +4,6 @@ namespace BotGeneralLib.SharedDtos;
 
 public sealed record TelegramImageMessage : ITelegramImageMessage
 {
-
     public Int32? ReplyToMessageId { get; init; }
     public required Int64 InChatId { get; init; }
     public required String BussinessId { get; init; }

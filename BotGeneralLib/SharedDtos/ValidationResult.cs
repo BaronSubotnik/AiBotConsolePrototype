@@ -4,10 +4,10 @@ using BotGeneralLib.Shared.Enums;
 namespace BotGeneralLib.SharedDtos;
 
 [StructLayout(LayoutKind.Auto)]
-public readonly record struct ValidationResult
+public readonly record struct ValidationResult //12
 {
-    public  ValidationStatus Status { get; init; } = ValidationStatus.Ignored;
-    public  UnionTelegramMessage? ReplyMessage { get; init; } = null;
+    public  ValidationStatus Status { get; init; } = ValidationStatus.Ignored; //4
+    public  UnionTelegramMessage? ReplyMessage { get; init; } = null; //8
     
 
     public ValidationResult(ValidationStatus status, UnionTelegramMessage? replyMessage = null)

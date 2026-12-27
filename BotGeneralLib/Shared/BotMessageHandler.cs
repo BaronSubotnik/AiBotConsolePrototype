@@ -1,28 +1,26 @@
-﻿using System.Buffers;
-using System.Numerics.Tensors;
-using BotGeneralLib.Interfaces;
+﻿using BotGeneralLib.Interfaces;
+using BotGeneralLib.Others;
 using BotGeneralLib.Shared.Enums;
 using BotGeneralLib.SharedDtos;
 using Telegram.Bot;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
+
 namespace BotGeneralLib.Shared;
 
 public sealed class BotMessageHandler : IMessageHandler
 {
-    private readonly IBotLogger? logger = null;
+    private readonly IBotLogger? logger;
     private readonly ITelegramMessageSender sender;
-    private readonly IAiProvider provider;
     private readonly AiMessageBatcher batcher;
     private readonly MessageValidator validator;
 
 
-    public BotMessageHandler(ITelegramMessageSender sender, IAiProvider provider, AiMessageBatcher batcher, MessageValidator validator, IBotLogger? logger = null)
+    public BotMessageHandler(ITelegramMessageSender sender, AiMessageBatcher batcher, MessageValidator validator, IBotLogger? logger = null)
     {
         this.logger = logger;
         this.sender = sender;
-        this.provider = provider;
         this.batcher = batcher;
         this.validator = validator;
     }
@@ -35,7 +33,11 @@ public sealed class BotMessageHandler : IMessageHandler
         
         if(currentMessage.BusinessConnectionId is not {} businessId)
             return;
+        
+        if(currentMessage.Type == MessageType.Sticker)
+            return;
 
+        StaticValues.CurrentBusinessConnectionId = businessId;
         
         String messageText = $"{currentMessage.Text} {currentMessage.Caption}";
         var user =  currentMessage.From;
@@ -61,13 +63,14 @@ public sealed class BotMessageHandler : IMessageHandler
         }
         
         Int64 currentChatId = currentMessage.Chat.Id;
-        
+
         await batcher.CreateOrAddMessageAsync(currentChatId, businessId, await CreateRequestAsync(bot, currentMessage, messageText, ct), ct);
         
     }
-    public async Task ErrorHandlerAsync(ITelegramBotClient bot, Exception ex, CancellationToken ct)
+    public Task ErrorHandlerAsync(ITelegramBotClient bot, Exception ex, CancellationToken ct)
     {
         logger?.Log($"Ошибка {ex.InnerException} говорит: {ex.Message}");
+        return Task.CompletedTask;
     }
 
     private async Task<RequestForAi> CreateRequestAsync(ITelegramBotClient bot, Message message, String messageText, CancellationToken ct)

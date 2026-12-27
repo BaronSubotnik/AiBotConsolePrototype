@@ -4,7 +4,7 @@ using Telegram.Bot;
 using Telegram.Bot.Types.Enums;
 namespace BotGeneralLib.SharedDtos;
 
-public sealed record  TelegramTextMessage : ITelegramTextMessage
+public sealed record TelegramTextMessage : ITelegramTextMessage
 {
     public required String MessageText { get; init; }
     public Int32? ReplyToMessageId { get; init; } = null;

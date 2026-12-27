@@ -5,10 +5,10 @@ namespace BotGeneralLib.Shared.Storage.Ef;
 
 public sealed class TelegramBotDbContextFactory : IDesignTimeDbContextFactory<TelegramBotDbContext>
 {
-    public TelegramBotDbContext CreateDbContext(string[] args)
+    public TelegramBotDbContext CreateDbContext(String[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<TelegramBotDbContext>();
-        optionsBuilder.UseSqlite(@"Data Source=E:\RiderProj\AiBotConsolePrototype\test.db");
+        optionsBuilder.UseSqlite($"Data Source={Path.Combine(Directory.GetCurrentDirectory(), "test.db")}");
 
         return new TelegramBotDbContext(optionsBuilder.Options);
     }

@@ -3,28 +3,40 @@ using System.Globalization;
 using BotGeneralLib.Interfaces;
 using BotGeneralLib.SharedDtos;
 using Khonshu.Interfaces;
+using Khonshu.ObamaGemini.ObamaAgentTools;
 using Microsoft.Extensions.AI;
 namespace AiBotConsolePrototype.Models;
 
 public sealed class AgentTools : IAgentTools
 {
-    
     private readonly IEventProvider  eventProvider;
-    private readonly IBotLogger? logger = null;
-    public AgentTools(IEventProvider eventProvider, IBotLogger? logger = null)
+    private readonly IBotLogger? logger;
+    private readonly ExaWebSearchTool? exaTool;
+    private readonly GenerateImageTool genTool;
+    
+    public AgentTools(IEventProvider eventProvider, GenerateImageTool genTool,ExaWebSearchTool? exaTool = null, IBotLogger? logger = null)
     {
         this.eventProvider = eventProvider;
+        this.exaTool = exaTool;
+        this.genTool = genTool;
         this.logger = logger;
     }
     
 
     public IEnumerable<AITool> GetTools()
     {
-        return [
+        List<AITool> tools = [
             AIFunctionFactory.Create(GetNowTimeAndDate),
             AIFunctionFactory.Create(CreateEvent),
-            AIFunctionFactory.Create(CreateEvent),
+            AIFunctionFactory.Create(GetAllEvents),
         ];
+        
+        if(exaTool is not null)
+            tools.AddRange(exaTool.GetTools());
+        
+        tools.AddRange(genTool.GetTools());
+
+        return tools.AsEnumerable();
     }
 
     [Description("Используй, если нужно узнать текущую дату, время и день недели")]
@@ -37,7 +49,7 @@ public sealed class AgentTools : IAgentTools
     [Description("Используй чтоб создать событие записать назначить")]
     public async Task<String> CreateEvent
         (
-        [Description("Название события")] String eventName,
+        [Description("Название события и информация о пользователе")] String eventName,
         [Description("Краткое описание события, важные или ключевые моменты")] String eventDescription,
         [Description("Дата и время события строго в формате ISO 8601: YYYY-MM-DDTHH:mm:ss.")]String dateTimeEvent
         )
